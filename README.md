@@ -28,7 +28,37 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 8: 
    Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int num, binary[32], i = 0;
+
+    printf("Enter a decimal number: ");
+    scanf("%d", &num);
+
+    if (num == 0) {
+        printf("Binary equivalent: 0\n");
+        return 0;
+    }
+
+    while (num > 0) {
+        binary[i] = num % 2;
+        num = num / 2;
+        i++;
+    }
+
+    printf("Binary equivalent: ");
+    for (int j = i - 1; j >= 0; j--) {
+        printf("%d", binary[j]);
+    }
+    printf("\n");
+
+    return 0;
+}
+
 # Output:
+<img width="442" height="162" alt="image" src="https://github.com/user-attachments/assets/90d3b44c-3425-42d6-bfff-8b4f7d0319ed" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -67,7 +97,59 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int rows, cols, found = 0;
+
+    printf("Enter number of rows and columns: ");
+    scanf("%d %d", &rows, &cols);
+
+    int mat[rows][cols];
+    printf("Enter matrix elements:\n");
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            scanf("%d", &mat[i][j]);
+        }
+    }
+
+    for (int i = 0; i < rows; i++) {
+        int rowMin = mat[i][0];
+        int colIdx = 0;
+
+        // Find the minimum element in row i
+        for (int j = 1; j < cols; j++) {
+            if (mat[i][j] < rowMin) {
+                rowMin = mat[i][j];
+                colIdx = j;
+            }
+        }
+
+        // Check if rowMin is the maximum in column colIdx
+        int isSaddle = 1;
+        for (int k = 0; k < rows; k++) {
+            if (mat[k][colIdx] > rowMin) {
+                isSaddle = 0;
+                break;
+            }
+        }
+
+        if (isSaddle) {
+            printf("Saddle point: %d at position (row %d, column %d)\n", rowMin, i + 1, colIdx + 1);
+            found = 1;
+        }
+    }
+
+    if (!found) {
+        printf("No saddle point exists in the matrix.\n");
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="532" height="277" alt="image" src="https://github.com/user-attachments/assets/8171a097-9daa-49f4-9988-5b862f56186f" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -101,7 +183,31 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10: 
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[100];
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+
+    // Remove trailing newline character added by fgets()
+    str[strcspn(str, "\n")] = '\0';
+
+    int len = strlen(str);
+    for (int i = 0; i < len / 2; i++) {
+        char temp = str[i];
+        str[i] = str[len - 1 - i];
+        str[len - 1 - i] = temp;
+    }
+
+    printf("Reversed string: %s\n", str);
+    return 0;
+}
+
 # Output:
+<img width="337" height="192" alt="image" src="https://github.com/user-attachments/assets/a3d33c77-c601-4dbb-8e44-79f6d7db4090" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -135,7 +241,38 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[100];
+    int freq[256] = {0};
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+    str[strcspn(str, "\n")] = '\0';
+
+    // Count frequency of each character
+    for (int i = 0; str[i] != '\0'; i++) {
+        freq[(unsigned char)str[i]]++;
+    }
+
+    // Print frequencies in order of first appearance
+    printf("Character frequencies:\n");
+    for (int i = 0; str[i] != '\0'; i++) {
+        unsigned char ch = str[i];
+        if (freq[ch] != 0) {
+            printf("'%c' : %d\n", ch, freq[ch]);
+            freq[ch] = 0; // Mark as printed to avoid duplicates
+        }
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="466" height="350" alt="image" src="https://github.com/user-attachments/assets/3d0ca0c1-a30b-4830-8eb2-f439fff0f44e" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -169,7 +306,51 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8: 
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[200];
+    char unique[50][50];
+    int count = 0;
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+    str[strcspn(str, "\n")] = '\0';
+
+    char *word = strtok(str, " ");
+    while (word != NULL) {
+        int isDuplicate = 0;
+
+        // Check if the word already exists in the unique list
+        for (int i = 0; i < count; i++) {
+            if (strcmp(unique[i], word) == 0) {
+                isDuplicate = 1;
+                break;
+            }
+        }
+
+        // Store the word if it has not been seen before
+        if (!isDuplicate) {
+            strcpy(unique[count], word);
+            count++;
+        }
+
+        word = strtok(NULL, " ");
+    }
+
+    printf("String with unique words: ");
+    for (int i = 0; i < count; i++) {
+        printf("%s%s", unique[i], (i < count - 1) ? " " : "");
+    }
+    printf("\n");
+
+    return 0;
+}
+
 # Output:
+<img width="480" height="225" alt="image" src="https://github.com/user-attachments/assets/0ea4b221-d1d8-47e7-bb88-1c62ae633b49" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
